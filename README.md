@@ -4,11 +4,12 @@
 
 | 항목 | 내용 |
 |---|---|
-| 배포 URL (Replit) | `https://<배포 후 입력>.replit.app` |
+| 배포 URL | [https://tea213.pythonanywhere.com](https://tea213.pythonanywhere.com) (PythonAnywhere 무료 호스팅, 아래 ※ 참고) |
 | GitHub | [https://github.com/Tea2131/2026-2-Capstone_vibe_coding](https://github.com/Tea2131/2026-2-Capstone_vibe_coding) |
-| 시연 영상 (YouTube) | `https://youtu.be/<업로드 후 입력>` |
 | 작성자 | 2023143034 이우진 |
 | 개발 기간 | 2026년 12월 |
+
+> ※ 배포 플랫폼 변경 안내: 과제 안내에 따라 Replit 배포를 준비했으나(`.replit` 설정 포함), 2026년 12월 기준 Replit 무료(Starter) 플랜에서는 GitHub 가져오기와 새 앱 생성이 막혀 유료 플랜(Core, 월 20달러) 결제가 필요했다. 그래서 같은 코드를 무료 Python 호스팅인 **PythonAnywhere**에 배포했다. 코드는 수정하지 않았고, Replit 배포 방법은 4.3절에 그대로 남겨 두었다.
 
 ![대시보드 메인 화면](docs/images/01-dashboard.jpg)
 
@@ -97,12 +98,12 @@ MoneyLog는 **프론트엔드(브라우저) – 백엔드(Flask) – 데이터�
 | 언어 | **Python 3.12**, **JavaScript (ES Modules)**, HTML5, CSS3, SQL | 백엔드는 문법이 쉬운 Python, 화면은 표준 웹 기술 |
 | 백엔드 프레임워크 | **Flask 3.1** | 가볍고 구조가 단순해 코드 흐름을 이해하기 쉬움. 블루프린트로 기능별 분리 |
 | 템플릿 | Jinja2 (Flask 내장) | `index.html`에서 정적 파일 경로 생성 |
-| 데이터베이스 | **SQLite** (Python 표준 라이브러리 `sqlite3`) | 별도 DB 서버 설치 없이 파일 하나로 동작 → Replit 배포가 간단 |
+| 데이터베이스 | **SQLite** (Python 표준 라이브러리 `sqlite3`) | 별도 DB 서버 설치 없이 파일 하나로 동작 → 배포가 간단 |
 | 차트 | **Chart.js 4** (CDN) | 도넛·막대 차트를 몇 줄로 구현 |
 | 폰트 / UI | Pretendard, 순수 CSS (Grid/Flex) | 외부 UI 프레임워크 없이 반응형 구현 |
-| 운영 서버 | **Gunicorn** (WSGI) | Flask 개발 서버 대신 배포용 서버 |
+| 운영 서버 | **PythonAnywhere WSGI 서버** (Replit 배포 시 Gunicorn) | Flask 개발 서버 대신 배포용 서버 |
 | 테스트 | **pytest** | API 동작 자동 검증 (8개 테스트) |
-| 배포 / 협업 | **Replit Deployments**, **GitHub** | 웹에서 바로 배포·공유, 코드 버전 관리 |
+| 배포 / 협업 | **PythonAnywhere** (무료 호스팅), **GitHub** | 웹에서 바로 배포·공유, 코드 버전 관리 (Replit 배포 설정도 포함) |
 | 개발 방식 | **AI 바이브 코딩** (Claude) | 요구사항을 자연어로 설명하고 AI가 작성한 코드를 실행·검토·수정 |
 
 ### 2.3 폴더 구조 (기능별 역할)
@@ -289,7 +290,7 @@ $ python -m pytest -q
 | 3. 구현 | 요구사항을 자연어로 설명, 결과 실행 | 백엔드·프론트엔드 코드 작성 |
 | 4. 검증 | 브라우저에서 직접 기록·수정·검색 테스트 | pytest 테스트 코드 작성 |
 | 5. 개선 | 문제 발견 후 수정 요청 | 버그 수정 |
-| 6. 배포 | GitHub 업로드, Replit 배포 | `.replit` 배포 설정 작성 |
+| 6. 배포 | GitHub 업로드, PythonAnywhere 배포 | 배포 설정(`.replit`, WSGI 파일) 작성 |
 
 **개발 중 발견하고 고친 문제**
 
@@ -304,7 +305,7 @@ $ python -m pytest -q
 ### 3.1 서비스의 한계
 
 1. **회원 기능 없음** — 현재는 한 개의 가계부를 모든 접속자가 함께 사용한다. 실제 서비스가 되려면 로그인과 사용자별 데이터 분리가 필수이다.
-2. **데이터 영속성** — Replit 배포 환경은 재배포·재시작 시 파일 시스템이 초기화될 수 있어, SQLite 파일에 저장한 데이터가 사라질 수 있다. (시연용으로 빈 DB일 때 데모 데이터를 자동 생성하도록 처리함)
+2. **무료 호스팅의 제약** — PythonAnywhere 무료 계정은 한 달에 한 번 로그인해 사이트 유지 버튼을 눌러야 하고, 처리 성능과 저장 공간(512MB)이 제한된다. 또 SQLite 파일 하나에 모든 데이터를 저장하므로 동시 사용자가 많아지면 한계가 있다. (빈 DB일 때 데모 데이터를 자동 생성하도록 처리함)
 3. **수동 기록** — 카드·계좌 자동 연동이 없어 사용자가 직접 입력해야 한다.
 4. **단순한 인사이트** — 정해진 규칙 기반이라 개인의 소비 패턴에 맞춘 깊은 분석은 어렵다.
 5. **고정 예산** — 예산이 월별로 따로 저장되지 않아 매달 같은 예산이 적용된다.
@@ -314,7 +315,7 @@ $ python -m pytest -q
 | 우선순위 | 보완 내용 | 방법 |
 |---|---|---|
 | 높음 | 회원가입·로그인, 사용자별 데이터 분리 | Flask-Login, `users` 테이블, `transactions.user_id` 외래키 |
-| 높음 | 영구 저장소 | Replit PostgreSQL 등 외부 DB로 전환 (SQLAlchemy 도입) |
+| 높음 | 확장 가능한 저장소 | PostgreSQL·MySQL 등 DB 서버로 전환 (SQLAlchemy 도입) |
 | 중간 | 정기 지출 자동 등록 | 월세·통신비처럼 매달 반복되는 항목 템플릿 |
 | 중간 | 영수증 사진 인식 | OCR 또는 AI API로 금액·가게명 자동 입력 |
 | 중간 | AI 소비 코칭 | LLM API로 월간 소비 리포트 및 절약 팁 생성 |
@@ -350,14 +351,37 @@ python main.py            # http://localhost:5000
 python -m pytest -q       # 테스트 실행 (pytest 설치 필요)
 ```
 
-### 4.2 Replit 배포
+### 4.2 PythonAnywhere 배포 (실제 배포 방법)
+
+1. pythonanywhere.com에서 무료(Beginner) 계정을 만든다.
+2. **Consoles → Bash** 에서 코드를 받고 패키지를 설치한다.
+
+```bash
+git clone https://github.com/Tea2131/2026-2-Capstone_vibe_coding.git moneylog
+cd moneylog && pip3.12 install --user -r requirements.txt
+```
+
+3. **Web → Add a new web app → Manual configuration → Python 3.12** 로 웹 앱을 만든다.
+4. WSGI 설정 파일(`/var/www/<아이디>_pythonanywhere_com_wsgi.py`)을 아래 내용으로 바꾼다.
+
+```python
+import sys
+path = "/home/<아이디>/moneylog"
+if path not in sys.path:
+    sys.path.insert(0, path)
+from main import app as application
+```
+
+5. **Reload** 버튼을 누르면 `https://<아이디>.pythonanywhere.com` 에서 서비스가 열린다.
+
+### 4.3 Replit 배포 (유료 플랜 필요)
 
 1. Replit에서 **Create Repl → Import from GitHub** 로 이 저장소를 가져온다.
 2. **Run** 버튼으로 실행해 미리보기에서 동작을 확인한다. (`.replit`의 `run = "python main.py"`)
 3. **Deploy → Autoscale** 을 선택하면 `.replit`에 적힌 `gunicorn --bind 0.0.0.0:5000 main:app` 으로 배포된다.
 4. 발급된 `https://<이름>.replit.app` 주소를 공유한다.
 
-### 4.3 환경 변수 (선택)
+### 4.4 환경 변수 (선택)
 
 | 이름 | 기본값 | 설명 |
 |---|---|---|
