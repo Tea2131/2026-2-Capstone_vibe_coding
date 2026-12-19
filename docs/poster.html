@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>MoneyLog A0 Poster</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* A0 세로: 841mm × 1189mm  — 2~3m 거리에서 읽히도록 본문 28pt 이상 */
+  @page { size: 841mm 1189mm; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    width: 841mm; height: 1189mm; overflow: hidden;
+    font-family: Pretendard, "Malgun Gothic", sans-serif; color: #1d2433;
+    background: #f4f6f8; font-size: 28pt; line-height: 1.45;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .header {
+    height: 175mm; background: linear-gradient(120deg, #0b7d6e, #0f9d8a 55%, #22b8a2);
+    color: #fff; padding: 22mm 30mm 0; display: flex; justify-content: space-between; position: relative;
+  }
+  .header .kicker { font-size: 30pt; font-weight: 600; opacity: .9; letter-spacing: 1px; }
+  .header h1 { font-size: 150pt; margin: 2mm 0 0; line-height: 1; letter-spacing: -3px; font-weight: 800; }
+  .header h1 span { display: inline-block; background: #fff; color: #0f9d8a; border-radius: 10mm; padding: 0 7mm; margin-right: 8mm; }
+  .header .sub { font-size: 46pt; font-weight: 700; margin-top: 8mm; }
+  .header .who { font-size: 30pt; margin-top: 10mm; opacity: .95; }
+  .qrs { display: flex; gap: 10mm; align-self: flex-start; }
+  .qr { background: #fff; color: #1d2433; border-radius: 6mm; padding: 6mm; text-align: center; width: 92mm; }
+  .qr .code { width: 80mm; height: 80mm; display: grid; place-items: center; border: 1mm dashed #b8c2cf; border-radius: 3mm; font-size: 20pt; color: #8a94a3; }
+  .qr img { width: 80mm; height: 80mm; display: block; }
+  .qr b { display: block; font-size: 24pt; margin-top: 3mm; }
+  .qr small { display: block; font-size: 15pt; color: #5a6475; word-break: break-all; line-height: 1.2; }
+
+  .main { padding: 12mm 22mm 0; display: grid; gap: 10mm; }
+  .row { display: grid; gap: 12mm; }
+  .panel { background: #fff; border-radius: 8mm; padding: 11mm 13mm; border: .6mm solid #e1e6ec; }
+  .panel h2 { font-size: 46pt; margin: 0 0 6mm; display: flex; align-items: center; gap: 5mm; letter-spacing: -1px; }
+  .panel h2 .n { width: 17mm; height: 17mm; border-radius: 50%; background: #0f9d8a; color: #fff; display: grid; place-items: center; font-size: 30pt; flex: none; }
+  ul { margin: 0; padding-left: 10mm; }
+  li { margin-bottom: 2.5mm; }
+  b.hl { color: #0b7d6e; }
+  .quote { background: #eaf8f4; border-left: 3mm solid #0f9d8a; padding: 5mm 8mm; border-radius: 3mm; font-weight: 700; font-size: 31pt; margin-top: 6mm; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 23pt; }
+  th, td { border-bottom: .5mm solid #e1e6ec; padding: 2.6mm 3mm; text-align: center; }
+  th { background: #f0f6f5; font-size: 22pt; }
+  td:first-child, th:first-child { text-align: left; }
+  td.me, th.me { background: #e6f6f2; font-weight: 700; color: #0b7d6e; }
+
+  .features { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm 8mm; }
+  .feat { display: flex; gap: 4mm; align-items: flex-start; font-size: 25pt; line-height: 1.3; }
+  .feat i { font-style: normal; background: #0f9d8a; color: #fff; border-radius: 2.5mm; padding: 0 2.5mm; font-weight: 700; font-size: 20pt; flex: none; margin-top: 1mm; }
+
+  .shot { width: 100%; border-radius: 4mm; border: .6mm solid #dfe4ea; display: block; }
+  .cap { font-size: 22pt; color: #5a6475; margin-top: 2.5mm; text-align: center; }
+
+  .insight { padding: 3.5mm 6mm; border-radius: 3mm; margin-bottom: 3mm; font-size: 24pt; border-left: 2.5mm solid; }
+  .insight.warn { background: #fff7e8; border-color: #f0a020; }
+  .insight.info { background: #eef3fd; border-color: #2f6fdb; }
+  .insight.good { background: #eaf8f1; border-color: #1fa36b; }
+
+  .stack { display: flex; flex-wrap: wrap; gap: 3.5mm; }
+  .chip { background: #f0f6f5; border: .5mm solid #cfe8e2; border-radius: 99px; padding: 1.5mm 6mm; font-size: 23pt; font-weight: 600; }
+  .chip.fe { background: #eef3fd; border-color: #c9d9f7; }
+  .chip.db { background: #fff4e3; border-color: #f5dcae; }
+  pre { margin: 0; font-family: Consolas, "D2Coding", monospace; font-size: 18.5pt; line-height: 1.35; background: #f6f8fa; border-radius: 3mm; padding: 5mm 6mm; }
+  pre em { font-style: normal; color: #0b7d6e; }
+
+  .cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10mm; }
+  .cols3 h3 { font-size: 32pt; margin: 0 0 3mm; }
+  .cols3 li { font-size: 24pt; }
+  .footer { position: absolute; bottom: 0; left: 0; right: 0; height: 22mm; background: #1d2433; color: #cfd6df; font-size: 22pt; display: flex; justify-content: space-between; align-items: center; padding: 0 30mm; }
+</style>
+</head>
+<body>
+  <header class="header">
+    <div>
+      <div class="kicker">2026 웹서비스 개발 프로젝트 · AI 바이브 코딩</div>
+      <h1><span>₩</span>MoneyLog</h1>
+      <div class="sub">자취하는 대학생을 위한 가계부 · 지출 분석 웹 서비스</div>
+      <div class="who" id="who">학번 / 이름 : __________________</div>
+    </div>
+    <div class="qrs">
+      <div class="qr"><div class="code" id="qrApp">배포 URL<br>QR</div><b>서비스 바로가기</b><small id="urlApp">Replit 배포 주소</small></div>
+      <div class="qr"><div class="code" id="qrGit">GitHub<br>QR</div><b>소스 코드</b><small id="urlGit">GitHub 저장소</small></div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- 1행: 배경 / 대상·기능 / 유사 서비스 -->
+    <div class="row" style="grid-template-columns: 0.95fr 1.05fr 1.1fr;">
+      <section class="panel">
+        <h2><span class="n">1</span>개발 배경</h2>
+        <ul>
+          <li>자취를 시작하면 처음으로 <b class="hl">생활비를 스스로 관리</b></li>
+          <li>커피·배달 같은 <b class="hl">작은 지출</b>이 모여 월말마다 부족</li>
+          <li>기존 앱은 계좌 연동·본인인증 등 <b class="hl">시작이 번거롭고 기능 과다</b></li>
+        </ul>
+        <div class="quote">"접속하자마자 기록하고,<br>오늘 얼마까지 써도 되는지<br>바로 알려주는 가계부"</div>
+      </section>
+
+      <section class="panel">
+        <h2><span class="n">2</span>대상 사용자 · 핵심 기능</h2>
+        <p style="margin:0 0 5mm; font-size:25pt;">처음 생활비를 관리하는 <b class="hl">자취·기숙사 대학생</b>,<br>금융 연동 없이 <b class="hl">가볍게 기록</b>하고 싶은 사람</p>
+        <div class="features">
+          <div class="feat"><i>F1</i>거래 기록·수정·삭제</div>
+          <div class="feat"><i>F2</i>월별 요약 대시보드</div>
+          <div class="feat"><i>F3</i>카테고리·일별 차트</div>
+          <div class="feat"><i>F4</i>카테고리별 예산 경고</div>
+          <div class="feat"><i>F5</i>자동 소비 인사이트</div>
+          <div class="feat"><i>F6</i>검색·필터</div>
+          <div class="feat"><i>F7</i>CSV 내보내기(엑셀)</div>
+          <div class="feat"><i>F8</i>PC·모바일 반응형</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2><span class="n">3</span>유사 서비스 비교</h2>
+        <table>
+          <tr><th></th><th>금융 앱<br>(뱅크샐러드·토스)</th><th>가계부<br>전용 앱</th><th class="me">MoneyLog</th></tr>
+          <tr><td>시작</td><td>가입·인증·연동</td><td>앱 설치</td><td class="me">웹 접속 즉시</td></tr>
+          <tr><td>자동 기록</td><td>◎</td><td>△</td><td class="me">✕ (수동)</td></tr>
+          <tr><td>기능 범위</td><td>매우 넓음</td><td>넓음</td><td class="me">기록·예산·분석</td></tr>
+          <tr><td>오늘 쓸 돈</td><td>△</td><td>△</td><td class="me">◎ 자동 계산</td></tr>
+          <tr><td>대학생 맞춤</td><td>△</td><td>△</td><td class="me">◎</td></tr>
+        </table>
+      </section>
+    </div>
+
+    <!-- 2행: 시스템 구조 -->
+    <section class="panel">
+      <h2><span class="n">4</span>시스템 구조 · 기술 스택</h2>
+      <div style="display:grid; grid-template-columns: 1.5fr 1fr; gap: 10mm; align-items: start;">
+        <img class="shot" src="images/architecture.png" style="border:none">
+        <div>
+          <div class="stack" style="margin-bottom:5mm">
+            <span class="chip fe">HTML · CSS · JavaScript</span>
+            <span class="chip fe">Chart.js 4</span>
+            <span class="chip">Python 3.12</span>
+            <span class="chip">Flask 3.1</span>
+            <span class="chip">Gunicorn</span>
+            <span class="chip db">SQLite</span>
+            <span class="chip">pytest</span>
+            <span class="chip">Replit · GitHub</span>
+          </div>
+<pre>moneylog/
+├ main.py        <em># 실행 진입점</em>
+├ app/
+│ ├ routes/      <em># ① API (URL↔기능)</em>
+│ ├ services/    <em># ② 검증·통계 로직</em>
+│ ├ database.py  <em># ③ SQLite 접근</em>
+│ ├ templates/   <em># 화면 HTML</em>
+│ └ static/js/   <em># api·main·charts</em>
+└ tests/         <em># 자동 테스트 8개</em></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3행: 실제 화면 -->
+    <div class="row" style="grid-template-columns: 1.55fr 1fr;">
+      <section class="panel">
+        <h2><span class="n">5</span>실제 서비스 화면</h2>
+        <img class="shot" src="images/01-dashboard.jpg" style="height: 152mm; object-fit: cover; object-position: top;">
+        <div class="cap">▲ 대시보드: 요약 카드 · 거래 입력 폼 · 자동 소비 인사이트</div>
+        <img class="shot" src="images/02-charts-budget.jpg" style="height: 118mm; object-fit: cover; object-position: top; margin-top: 6mm;">
+        <div class="cap">▲ 카테고리별 도넛 차트 · 일별 지출 막대 차트 · 카테고리 예산 진행률</div>
+      </section>
+
+      <section class="panel">
+        <h2><span class="n">6</span>핵심 기능: 소비 인사이트</h2>
+        <p style="margin:0 0 4mm; font-size:24pt;">통계를 <b class="hl">규칙 기반</b>으로 해석해 문장으로 안내</p>
+        <div class="insight warn">지난달 같은 기간(1~20일)보다 지출이 22% 늘었어요.</div>
+        <div class="insight info">가장 많이 쓴 곳은 '주거·통신'으로 전체 지출의 59%예요.</div>
+        <div class="insight warn">예산을 넘긴 카테고리: 쇼핑</div>
+        <div class="insight good">남은 12일 동안 하루 42,791원씩 쓰면 예산을 지킬 수 있어요.</div>
+        <p style="font-size:22pt; color:#5a6475; margin: 3mm 0 7mm;">하루 사용 가능액 = (총예산 − 이번 달 지출) ÷ 남은 일수<br>진행 중인 달은 지난달 <b>같은 기간</b>과 비교해 착시 방지</p>
+        <img class="shot" src="images/05-mobile.jpg" style="height: 120mm; object-fit: cover; object-position: top;">
+        <div class="cap">▲ 모바일 반응형 화면</div>
+      </section>
+    </div>
+
+    <!-- 4행: 결론 -->
+    <section class="panel">
+      <h2><span class="n">7</span>결론 · 한계 및 향후 계획</h2>
+      <div class="cols3">
+        <div>
+          <h3>✅ 성과</h3>
+          <ul>
+            <li>기록 → 분석 → 예산 관리 흐름을 한 화면에 구현</li>
+            <li>입력 3중 검증, SQL 인젝션·XSS 방지</li>
+            <li>pytest 8개 테스트 통과, Replit 배포</li>
+          </ul>
+        </div>
+        <div>
+          <h3>⚠️ 한계</h3>
+          <ul>
+            <li>회원 기능 없음 (모든 사용자 공용)</li>
+            <li>재배포 시 SQLite 데이터 초기화 가능</li>
+            <li>카드·계좌 자동 연동 없음</li>
+          </ul>
+        </div>
+        <div>
+          <h3>🚀 향후 계획</h3>
+          <ul>
+            <li>로그인 · 사용자별 데이터 분리</li>
+            <li>PostgreSQL 전환, 정기 지출 자동 등록</li>
+            <li>영수증 OCR · AI 소비 코칭 리포트</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>MoneyLog · Flask + SQLite + Chart.js</span>
+    <span>AI와 함께 개발한 바이브 코딩 프로젝트 · 2026</span>
+  </footer>
+</body>
+</html>

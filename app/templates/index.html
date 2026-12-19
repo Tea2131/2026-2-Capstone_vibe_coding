@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MoneyLog · 대학생 가계부</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">₩</span>
+      <div>
+        <h1>MoneyLog</h1>
+        <p>자취하는 대학생을 위한 가계부 · 지출 분석</p>
+      </div>
+    </div>
+    <div class="month-nav">
+      <button id="prevMonth" class="icon-btn" aria-label="이전 달">‹</button>
+      <input type="month" id="monthPicker" aria-label="조회 월">
+      <button id="nextMonth" class="icon-btn" aria-label="다음 달">›</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. 요약 카드 -->
+    <section class="cards" id="summaryCards">
+      <article class="card stat income"><h3>수입</h3><p id="sumIncome">-</p></article>
+      <article class="card stat expense"><h3>지출</h3><p id="sumExpense">-</p><small id="sumPrev"></small></article>
+      <article class="card stat balance"><h3>잔액</h3><p id="sumBalance">-</p></article>
+      <article class="card stat budget">
+        <h3>총예산 사용률</h3><p id="sumBudget">-</p>
+        <div class="bar"><div id="sumBudgetBar"></div></div>
+      </article>
+    </section>
+
+    <div class="grid">
+      <!-- 2. 거래 입력 폼 -->
+      <section class="card" id="formCard">
+        <h2 id="formTitle">거래 기록하기</h2>
+        <form id="txForm" autocomplete="off">
+          <div class="seg" role="radiogroup">
+            <label><input type="radio" name="type" value="expense" checked><span>지출</span></label>
+            <label><input type="radio" name="type" value="income"><span>수입</span></label>
+          </div>
+          <label>금액(원)<input type="text" inputmode="numeric" name="amount" placeholder="예: 12,000" required></label>
+          <label>카테고리<select name="category" required></select></label>
+          <label>날짜<input type="date" name="date" required></label>
+          <label>메모<input type="text" name="memo" maxlength="100" placeholder="예: 학식, 버스비"></label>
+          <div class="form-actions">
+            <button type="submit" class="btn primary" id="submitBtn">저장</button>
+            <button type="button" class="btn ghost hidden" id="cancelEdit">수정 취소</button>
+          </div>
+          <p class="form-msg" id="formMsg" role="status"></p>
+        </form>
+      </section>
+
+      <!-- 3. 소비 인사이트 -->
+      <section class="card" id="insightCard">
+        <h2>이번 달 소비 인사이트</h2>
+        <ul id="insights" class="insights"></ul>
+      </section>
+
+      <!-- 4. 차트 -->
+      <section class="card chart-card">
+        <h2>카테고리별 지출</h2>
+        <div class="chart-wrap"><canvas id="categoryChart"></canvas></div>
+      </section>
+      <section class="card chart-card">
+        <h2>일별 지출 추이</h2>
+        <div class="chart-wrap"><canvas id="dailyChart"></canvas></div>
+      </section>
+
+      <!-- 5. 예산 관리 -->
+      <section class="card wide" id="budgetCard">
+        <div class="card-head">
+          <h2>카테고리별 예산</h2>
+          <form id="budgetForm" class="inline-form">
+            <select name="category"></select>
+            <input type="text" inputmode="numeric" name="amount" placeholder="월 예산(0=해제)" required>
+            <button class="btn primary small" type="submit">예산 저장</button>
+          </form>
+        </div>
+        <div id="budgetList" class="budget-list"></div>
+      </section>
+
+      <!-- 6. 거래 내역 -->
+      <section class="card wide" id="listCard">
+        <div class="card-head">
+          <h2>거래 내역 <span id="txCount" class="muted"></span></h2>
+          <div class="filters">
+            <select id="filterType">
+              <option value="">전체</option>
+              <option value="expense">지출</option>
+              <option value="income">수입</option>
+            </select>
+            <select id="filterCategory"><option value="">모든 카테고리</option></select>
+            <input type="search" id="filterQ" placeholder="메모 검색">
+            <a id="exportBtn" class="btn ghost small" href="#">CSV 내보내기</a>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>날짜</th><th>구분</th><th>카테고리</th><th>메모</th><th class="num">금액</th><th></th></tr></thead>
+            <tbody id="txBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">MoneyLog · Flask + SQLite + Chart.js · 2026 웹서비스 개발 프로젝트</footer>
+
+  <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  body { margin: 0; font-family: Pretendard, "Malgun Gothic", sans-serif; background: #fff; color: #1d2433; }
+  .canvas { width: 1400px; padding: 36px 40px; box-sizing: border-box; }
+  h1 { font-size: 26px; margin: 0 0 24px; }
+  .row { display: flex; align-items: stretch; gap: 0; }
+  .tier { border-radius: 18px; padding: 20px; box-sizing: border-box; }
+  .tier h2 { margin: 0 0 4px; font-size: 20px; }
+  .tier .sub { font-size: 14px; color: #5a6475; margin-bottom: 14px; }
+  .fe { background: #eef3fd; border: 2px solid #2f6fdb; width: 330px; }
+  .be { background: #e8f6f3; border: 2px solid #0f9d8a; flex: 1; }
+  .db { background: #fff4e3; border: 2px solid #f0a020; width: 270px; }
+  .box { background: #fff; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; font-size: 14px; border: 1px solid #d8dee8; }
+  .box b { display: block; font-size: 15px; margin-bottom: 2px; }
+  .box code { font-family: inherit; font-size: 13px; color: #5a6475; }
+  .arrow { width: 110px; display: flex; flex-direction: column; justify-content: center; align-items: center; font-size: 13px; color: #5a6475; text-align: center; }
+  .arrow .line { width: 100%; height: 0; border-top: 3px solid #5a6475; position: relative; margin: 8px 0; }
+  .arrow .line::after { content: ""; position: absolute; right: -2px; top: -9px; border: 7.5px solid transparent; border-left: 12px solid #5a6475; }
+  .arrow .line.back::after { right: auto; left: -2px; border-left: 7.5px solid transparent; border-right: 12px solid #5a6475; }
+  .layers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .layer { background: #fff; border-radius: 12px; border: 1px dashed #0f9d8a; padding: 12px; }
+  .layer h3 { margin: 0 0 8px; font-size: 15px; color: #0b7d6e; }
+  .gunicorn { background: #fff; border-radius: 10px; border: 1px solid #d8dee8; padding: 10px 12px; font-size: 14px; margin-bottom: 12px; }
+  .foot { margin-top: 22px; display: flex; gap: 14px; flex-wrap: wrap; font-size: 14px; }
+  .pill { padding: 7px 14px; border-radius: 99px; background: #f4f6f8; border: 1px solid #d8dee8; }
+  .pill b { color: #0b7d6e; }
+</style></head>
+<body><div class="canvas" id="cap">
+  <h1>MoneyLog 시스템 구조도</h1>
+  <div class="row">
+    <div class="tier fe">
+      <h2>프론트엔드</h2>
+      <div class="sub">브라우저 · HTML / CSS / JavaScript</div>
+      <div class="box"><b>index.html</b><code>Jinja2 템플릿 · 화면 골격</code></div>
+      <div class="box"><b>main.js</b><code>상태 관리 · 이벤트 · DOM 렌더링</code></div>
+      <div class="box"><b>api.js</b><code>fetch로 REST API 호출</code></div>
+      <div class="box"><b>charts.js</b><code>Chart.js 도넛 · 막대 차트</code></div>
+      <div class="box"><b>style.css</b><code>반응형 레이아웃 (모바일 대응)</code></div>
+    </div>
+
+    <div class="arrow">
+      HTTP 요청<br>GET / POST<br>PUT / DELETE
+      <div class="line"></div>
+      <div class="line back"></div>
+      JSON · CSV<br>응답
+    </div>
+
+    <div class="tier be">
+      <h2>백엔드 (Replit 배포)</h2>
+      <div class="sub">Python 3.12 · Flask 3 · Gunicorn</div>
+      <div class="gunicorn"><b>Gunicorn</b> (WSGI 서버) → <b>main.py</b> → <b>create_app()</b> 앱 팩토리</div>
+      <div class="layers">
+        <div class="layer">
+          <h3>① routes/ (블루프린트)</h3>
+          <div class="box"><b>pages.py</b><code>GET /, /api/categories</code></div>
+          <div class="box"><b>transactions.py</b><code>/api/transactions CRUD · CSV</code></div>
+          <div class="box"><b>budgets.py</b><code>/api/budgets 조회 · 저장</code></div>
+          <div class="box"><b>stats.py</b><code>/api/stats 월별 통계</code></div>
+        </div>
+        <div class="layer">
+          <h3>② services/ (비즈니스 로직)</h3>
+          <div class="box"><b>validators.py</b><code>금액·날짜·카테고리 검증</code></div>
+          <div class="box"><b>analytics.py</b><code>월별 집계 · 소비 인사이트 생성</code></div>
+          <h3 style="margin-top:14px">③ 데이터 접근</h3>
+          <div class="box"><b>database.py</b><code>sqlite3 연결 · 스키마 · 데모 데이터</code></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow">
+      SQL<br>(sqlite3)
+      <div class="line"></div>
+      <div class="line back"></div>
+      Row 결과
+    </div>
+
+    <div class="tier db">
+      <h2>데이터베이스</h2>
+      <div class="sub">SQLite · data/moneylog.db</div>
+      <div class="box"><b>transactions</b><code>id · type · amount · category<br>memo · date · created_at</code></div>
+      <div class="box"><b>budgets</b><code>category (PK) · amount</code></div>
+      <div class="box"><b>schema.sql</b><code>테이블 · 인덱스 정의</code></div>
+    </div>
+  </div>
+  <div class="foot">
+    <span class="pill"><b>언어</b> Python · JavaScript(ES Modules) · HTML/CSS · SQL</span>
+    <span class="pill"><b>프레임워크</b> Flask 3.1</span>
+    <span class="pill"><b>라이브러리</b> Chart.js 4 · Pretendard 폰트</span>
+    <span class="pill"><b>테스트</b> pytest (8개)</span>
+    <span class="pill"><b>배포</b> Replit Deployments + GitHub</span>
+  </div>
+</div></body></html>
