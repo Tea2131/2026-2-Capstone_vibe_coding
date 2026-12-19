@@ -1,16 +1,5 @@
 # 💰 MoneyLog — 자취하는 대학생을 위한 가계부 · 지출 분석 웹 서비스
 
-> 바이브 코딩(AI와 함께하는 개발)으로 만든 Flask + SQLite 기반 가계부 웹 서비스
-
-| 항목 | 내용 |
-|---|---|
-| 배포 URL | [https://tea213.pythonanywhere.com](https://tea213.pythonanywhere.com) (PythonAnywhere 무료 호스팅, 아래 ※ 참고) |
-| GitHub | [https://github.com/Tea2131/2026-2-Capstone_vibe_coding](https://github.com/Tea2131/2026-2-Capstone_vibe_coding) |
-| 작성자 | 2023143034 이우진 |
-| 개발 기간 | 2026년 12월 |
-
-> ※ 배포 플랫폼 변경 안내: 과제 안내에 따라 Replit 배포를 준비했으나(`.replit` 설정 포함), 2026년 12월 기준 Replit 무료(Starter) 플랜에서는 GitHub 가져오기와 새 앱 생성이 막혀 유료 플랜(Core, 월 20달러) 결제가 필요했다. 그래서 같은 코드를 무료 Python 호스팅인 **PythonAnywhere**에 배포했다. 코드는 수정하지 않았고, Replit 배포 방법은 4.3절에 그대로 남겨 두었다.
-
 ![대시보드 메인 화면](docs/images/01-dashboard.jpg)
 
 ---
@@ -352,6 +341,10 @@ python -m pytest -q       # 테스트 실행 (pytest 설치 필요)
 ```
 
 ### 4.2 PythonAnywhere 배포 (실제 배포 방법)
+
+배포 주소: https://tea213.pythonanywhere.com
+
+Replit 배포를 준비했지만(`.replit` 설정 포함), Replit 무료 플랜에서는 GitHub 가져오기와 새 앱 생성이 막혀 유료 플랜 결제가 필요했다. 그래서 같은 코드를 무료 Python 호스팅인 PythonAnywhere에 배포했다.
 
 1. pythonanywhere.com에서 무료(Beginner) 계정을 만든다.
 2. **Consoles → Bash** 에서 코드를 받고 패키지를 설치한다.
